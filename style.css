@@ -1,0 +1,392 @@
+
+/* =========================
+   1. 整個網頁
+========================= */
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  font-family: Arial, "Microsoft JhengHei", sans-serif;
+  background: #f3f3f3;
+  color: #222;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+}
+
+
+/* =========================
+   2. 網站標題
+========================= */
+
+.header {
+  background: #171717;
+  color: white;
+  padding: 40px 30px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+.small-title {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+.header h1 {
+  font-size: 34px;
+  letter-spacing: 3px;
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: #ccc;
+  font-size: 14px;
+}
+
+
+/* =========================
+   3. 分頁按鈕
+========================= */
+
+.navigation {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.nav-button {
+  flex: 1;
+  min-width: 100px;
+  padding: 12px 8px;
+  background: white;
+  color: #555;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.nav-button:hover {
+  background: #eee;
+}
+
+.nav-button.active {
+  background: #171717;
+  color: white;
+}
+
+
+/* =========================
+   4. 分頁內容
+========================= */
+
+.page {
+  display: none;
+}
+
+.active-page {
+  display: block;
+}
+
+
+/* =========================
+   5. 小標題
+========================= */
+
+.section-heading {
+  margin: 35px 0 20px;
+}
+
+.section-heading h2 {
+  font-size: 26px;
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: #777;
+  font-size: 14px;
+}
+
+
+/* =========================
+   6. 輸入卡片
+========================= */
+
+.form-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fafafa;
+}
+
+input:focus {
+  outline: none;
+  border-color: #222;
+  background: white;
+}
+
+
+/* =========================
+   7. 計算按鈕
+========================= */
+
+.main-button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #171717;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.main-button:hover {
+  background: #444;
+}
+
+
+/* =========================
+   8. 計算結果
+========================= */
+
+.result-box {
+  background: #f4f4f4;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 10px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.result-box strong {
+  font-size: 30px;
+}
+
+.result-box p {
+  color: #555;
+}
+
+
+/* =========================
+   9. 提醒區域
+========================= */
+
+.notice {
+  background: #e8e8e8;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.8;
+}
+
+
+/* =========================
+   10. 歷史紀錄
+========================= */
+
+.summary-card {
+  background: #171717;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.summary-card strong {
+  font-size: 25px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-item p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.history-item small {
+  color: #888;
+}
+
+.delete-button {
+  background: white;
+  color: #777;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #171717;
+  color: white;
+}
+
+
+/* =========================
+   11. 健康統計
+========================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.stat-card span,
+.stat-card small {
+  display: block;
+  color: #777;
+  font-size: 13px;
+}
+
+.stat-card strong {
+  display: inline-block;
+  font-size: 30px;
+  margin: 15px 0 5px;
+}
+
+
+/* =========================
+   12. 健康知識
+========================= */
+
+.knowledge-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  line-height: 1.9;
+  color: #555;
+}
+
+.knowledge-card h3 {
+  color: #171717;
+}
+
+.knowledge-card hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 25px 0;
+}
+
+.formula {
+  background: #171717;
+  color: white;
+  text-align: center;
+  padding: 18px;
+  border-radius: 10px;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+.small-note {
+  color: #888;
+  font-size: 12px;
+}
+
+
+/* =========================
+   13. 頁尾
+========================= */
+
+footer {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  margin-top: 50px;
+  padding: 20px;
+}
+
+
+/* =========================
+   14. 手機版
+========================= */
+
+@media (max-width: 500px) {
+
+  body {
+    padding: 15px 10px;
+  }
+
+  .header {
+    padding: 28px 20px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .nav-button {
+    font-size: 12px;
+    min-width: 40%;
+  }
+
+  .form-card {
+    padding: 20px;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .stat-card strong {
+    font-size: 24px;
+  }
+
+  .knowledge-card {
+    padding: 20px;
+  }
+
+}

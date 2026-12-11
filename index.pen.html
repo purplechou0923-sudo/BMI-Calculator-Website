@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BMI JOURNAL｜我的健康紀錄</title>
+
+  <!-- 連接 CSS 檔案 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- 網站標題 -->
+    <header class="header">
+      <p class="small-title">HEALTH JOURNAL</p>
+      <h1>BMI JOURNAL</h1>
+      <p class="subtitle">了解數據，認識健康。</p>
+    </header>
+
+    <!-- 四個分頁按鈕 -->
+    <nav class="navigation">
+
+      <button class="nav-button active"
+        onclick="showPage('bmiPage', this)">
+        BMI 計算
+      </button>
+
+      <button class="nav-button"
+        onclick="showPage('historyPage', this)">
+        歷史紀錄
+      </button>
+
+      <button class="nav-button"
+        onclick="showPage('statsPage', this)">
+        健康統計
+      </button>
+
+      <button class="nav-button"
+        onclick="showPage('knowledgePage', this)">
+        健康知識
+      </button>
+
+    </nav>
+
+    <!-- 第一頁：BMI 計算 -->
+    <section id="bmiPage" class="page active-page">
+
+      <div class="section-heading">
+        <p class="small-title">01 / CALCULATOR</p>
+        <h2>BMI 計算器</h2>
+        <p>輸入基本資料，計算 BMI 數值。</p>
+      </div>
+
+      <div class="form-card">
+
+        <label for="date">測量日期</label>
+        <input type="date" id="date">
+
+        <label for="age">年齡（歲）</label>
+        <input
+          type="number"
+          id="age"
+          placeholder="例如：25"
+          min="1"
+          max="120"
+        >
+
+        <label for="height">身高（公分）</label>
+        <input
+          type="number"
+          id="height"
+          placeholder="例如：170"
+          min="1"
+          max="250"
+          step="0.1"
+        >
+
+        <label for="weight">體重（公斤）</label>
+        <input
+          type="number"
+          id="weight"
+          placeholder="例如：60"
+          min="1"
+          max="500"
+          step="0.1"
+        >
+
+        <button class="main-button" onclick="calculateBMI()">
+          計算 BMI
+        </button>
+
+        <!-- 顯示計算結果 -->
+        <div id="result" class="result-box" aria-live="polite">
+          <p>請輸入資料開始計算。</p>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        <strong>注意事項</strong>
+        <p>
+          BMI 是身體質量指數，不能單獨代表一個人的健康狀況。
+          兒童及青少年需要搭配年齡與生理性別等成長參考資料判讀。
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- 第二頁：歷史紀錄 -->
+    <section id="historyPage" class="page">
+
+      <div class="section-heading">
+        <p class="small-title">02 / HISTORY</p>
+        <h2>歷史紀錄</h2>
+        <p>查看以前保存的測量資料。</p>
+      </div>
+
+      <div class="summary-card">
+        <span>總紀錄次數</span>
+        <strong id="recordCount">0</strong>
+      </div>
+
+      <div id="history" class="history-list"></div>
+
+    </section>
+
+
+    <!-- 第三頁：健康統計 -->
+    <section id="statsPage" class="page">
+
+      <div class="section-heading">
+        <p class="small-title">03 / STATISTICS</p>
+        <h2>健康統計</h2>
+        <p>整理你的測量紀錄。</p>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span>最近 BMI</span>
+          <strong id="currentBMI">--</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>紀錄次數</span>
+          <strong id="totalRecords">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>最近身高</span>
+          <strong id="currentHeight">--</strong>
+          <small>公分</small>
+        </div>
+
+        <div class="stat-card">
+          <span>最近體重</span>
+          <strong id="currentWeight">--</strong>
+          <small>公斤</small>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        <strong>統計說明</strong>
+        <p>
+          這裡顯示的是已保存的測量資料，
+          不代表醫療診斷或健康評分。
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- 第四頁：健康知識 -->
+    <section id="knowledgePage" class="page">
+
+      <div class="section-heading">
+        <p class="small-title">04 / KNOWLEDGE</p>
+        <h2>健康知識</h2>
+        <p>一起認識 BMI 和健康生活。</p>
+      </div>
+
+      <div class="knowledge-card">
+
+        <h3>01. 什麼是 BMI？</h3>
+
+        <p>
+          BMI 的中文名稱是身體質量指數，
+          是利用身高和體重計算出來的數值。
+        </p>
+
+        <div class="formula">
+          BMI = 體重（公斤）÷ 身高（公尺）²
+        </div>
+
+        <hr>
+
+        <h3>02. 成人 BMI 參考標準</h3>
+
+        <p>以下是成人常用的參考範圍：</p>
+
+        <p>低於 18.5：體重過輕</p>
+        <p>18.5 至未滿 24：健康體重範圍</p>
+        <p>24 至未滿 27：過重</p>
+        <p>27 以上：肥胖範圍</p>
+
+        <p class="small-note">
+          此標準僅供成人參考，不適用於兒童及青少年。
+        </p>
+
+        <hr>
+
+        <h3>03. 兒童及青少年 BMI</h3>
+
+        <p>
+          未滿 18 歲的兒童及青少年，
+          不能直接使用成人 BMI 分類。
+          需要依照年齡、生理性別和適用的生長曲線判讀。
+        </p>
+
+        <hr>
+
+        <h3>04. 健康生活小習慣</h3>
+
+        <p>・保持規律的作息。</p>
+        <p>・均衡攝取不同種類的食物。</p>
+        <p>・每天適度活動身體。</p>
+        <p>・記得補充足夠的水分。</p>
+        <p>・有需要時向醫療專業人員詢問。</p>
+
+        <hr>
+
+        <h3>05. BMI 的限制</h3>
+
+        <p>
+          BMI 無法直接測量脂肪比例、肌肉量或整體健康狀況。
+          因此不能只依靠一個數字判斷健康。
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- 頁尾 -->
+    <footer>
+      <p> BMI JOURNAL </p>
+      <p>了解自己，建立健康習慣。</p>
+    </footer>
+
+  </div>
+
+  <!-- 連接 JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
